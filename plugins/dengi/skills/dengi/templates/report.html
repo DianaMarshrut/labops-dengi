@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Прогноз денег</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F5FA;
+    --card: #FFFFFF;
+    --accent: #8B5CF6;
+    --accent-deep: #6D28D9;
+    --accent-soft: #ECE6FB;
+    --accent-border: #C4B5FD;
+    --text: #131514;
+    --muted: #556265;
+    --border: #E1E6EE;
+    --good: #15803D;
+    --bad: #B91C1C;
+    --warn-bg: #FEF3C7;
+    --warn-border: #F59E0B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 56px; }
+  header { margin-bottom: 28px; }
+  .label {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px;
+    padding: 2px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-deep);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--bg);
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pos { color: var(--good); font-weight: 600; }
+  .neg { color: var(--bad); font-weight: 600; }
+  .neutral { color: var(--muted); }
+  /* строка-разрыв — подсветка жёлтым */
+  tr.gap-row td { background: var(--warn-bg); border-top: 2px solid var(--warn-border); border-bottom: 2px solid var(--warn-border); font-weight: 700; }
+  .attention {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .attention p { margin: 4px 0; font-size: 14px; }
+  .attention p:first-child { font-weight: 700; color: var(--accent-deep); margin-bottom: 8px; }
+  .warn-note {
+    border-left: 4px solid var(--warn-border);
+    background: var(--warn-bg);
+    border-radius: 0 12px 12px 0;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #92400E;
+  }
+  footer { margin-top: 32px; color: var(--muted); font-size: 12px; text-align: center; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="label">labopsai</div>
+    <h1>Прогноз денег</h1>
+    <!-- замени заглушки: период, детализация (по дням / по неделям), дата -->
+    <p class="meta">Движение средств · период · по дням или по неделям · дата</p>
+  </header>
+
+  <!--
+    КАК ЗАПОЛНИТЬ ЭТОТ ШАБЛОН:
+    - Если данные с конкретными датами → используй таблицу «по дням», удали «по неделям».
+    - Если даты неизвестны → используй таблицу «по неделям», удали «по дням».
+    - При недельном прогнозе: оставляй warn-note об ограничении точности.
+    - Строку разрыва выделяй классом gap-row на <tr>.
+    - Все допущения пиши в блок «На что обратить внимание».
+  -->
+
+  <div class="attention">
+    <p>На что обратить внимание</p>
+    <!-- вставь: дата или неделя разрыва, сумма дефицита, допущения -->
+    <p>• Возможный разрыв: [дата или «неделя 15–21 нояб»] — остаток уйдёт в минус на [сумма] ₽</p>
+    <p>• Допущения: [перечисли]</p>
+  </div>
+
+  <!-- ВАРИАНТ А: таблица по дням (используй, если есть конкретные даты) -->
+  <div class="card">
+    <h2>Движение денег по дням</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th class="num">Поступления, ₽</th>
+          <th class="num">Платежи, ₽</th>
+          <th class="num">Остаток на конец дня, ₽</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01 нояб</td>
+          <td class="num pos">150 000</td>
+          <td class="num neg">80 000</td>
+          <td class="num">270 000</td>
+        </tr>
+        <tr>
+          <td>05 нояб</td>
+          <td class="num">—</td>
+          <td class="num neg">120 000</td>
+          <td class="num">150 000</td>
+        </tr>
+        <!-- строка разрыва — подсвечена жёлтым -->
+        <tr class="gap-row">
+          <td>12 нояб ⚠</td>
+          <td class="num">—</td>
+          <td class="num neg">200 000</td>
+          <td class="num neg">−50 000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ВАРИАНТ Б: таблица по неделям (используй, если конкретных дат нет) -->
+  <div class="warn-note">
+    ⚠ Прогноз — по неделям. Точность: ±неделя. Разрыв внутри недели не исключён — уточни у бухгалтера.
+  </div>
+  <div class="card">
+    <h2>Движение денег по неделям</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Неделя</th>
+          <th class="num">Поступления, ₽</th>
+          <th class="num">Платежи, ₽</th>
+          <th class="num">Остаток на конец недели, ₽</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01–07 нояб</td>
+          <td class="num pos">150 000</td>
+          <td class="num">80 000</td>
+          <td class="num">270 000</td>
+        </tr>
+        <tr>
+          <td>08–14 нояб</td>
+          <td class="num">—</td>
+          <td class="num">320 000</td>
+          <td class="num">−50 000</td>
+        </tr>
+        <!-- неделя возможного разрыва — подсвечена -->
+        <tr class="gap-row">
+          <td>08–14 нояб ⚠ неделя разрыва</td>
+          <td class="num">—</td>
+          <td class="num neg">320 000</td>
+          <td class="num neg">−50 000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Платёжный календарь: ближайшие 4 недели -->
+  <div class="card">
+    <h2>Платёжный календарь</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Дата / неделя</th>
+          <th>Платёж / поступление</th>
+          <th class="num">Сумма, ₽</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>05 нояб</td>
+          <td>Аренда офиса</td>
+          <td class="num neg">80 000</td>
+          <td>обязательный</td>
+        </tr>
+        <tr>
+          <td>10 нояб</td>
+          <td>Поступление от Клиента А</td>
+          <td class="num pos">200 000</td>
+          <td>ожидается</td>
+        </tr>
+        <tr>
+          <td>15 нояб</td>
+          <td>Зарплата</td>
+          <td class="num neg">300 000</td>
+          <td>обязательный</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    labopsai · <a href="https://guides.labopsai.pro">guides.labopsai.pro</a>
+  </footer>
+</div>
+</body>
+</html>
