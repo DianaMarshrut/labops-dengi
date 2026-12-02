@@ -1,0 +1,4 @@
+sha256 e73aa5e9983da9c7b76cd20005b04d57b11efacb4a0de721041456ef6511c2ec
+dengi/SKILL.md
+dengi/references/sources.md
+dengi/templates/report.html
